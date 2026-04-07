@@ -1,0 +1,65 @@
+:root {
+    --bg-dark: #0a0b10;
+    --panel: #141721;
+    --neon-blue: #00f2ff;
+    --electric-cyan: #00d4ff;
+    --accent-purple: #7000ff;
+    --safe: #00ff88;
+    --warn: #f1c40f;
+    --danger: #ff3e3e;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #e0e6ed;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0; line-height: 1.6;
+}
+
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+/* Navbar & UI Elements */
+nav { display: flex; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--accent-purple); margin-bottom: 40px; }
+.logo { font-size: 1.5rem; font-weight: bold; color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+.scanner-container {
+    background: var(--panel);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.cyber-input {
+    width: 100%; max-width: 600px;
+    padding: 15px 25px;
+    background: #050608;
+    border: 1px solid var(--accent-purple);
+    border-radius: 30px;
+    color: #fff; font-size: 1rem;
+    outline: none; transition: 0.3s;
+}
+
+.cyber-input:focus { border-color: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
+
+.btn-cyber {
+    padding: 15px 40px;
+    background: linear-gradient(45deg, var(--accent-purple), var(--electric-cyan));
+    border: none; border-radius: 30px;
+    color: #fff; font-weight: bold; cursor: pointer; margin-top: 20px;
+    text-transform: uppercase; transition: 0.3s;
+}
+
+.btn-cyber:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--neon-blue); }
+
+/* Progress/Scanning Bar */
+.progress-container { width: 100%; background: #222; height: 5px; margin: 20px 0; display: none; overflow: hidden; border-radius: 5px; }
+.progress-bar { width: 40%; height: 100%; background: var(--neon-blue); animation: scan-move 1.5s infinite; }
+@keyframes scan-move { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+
+/* Results */
+#resultsArea { margin-top: 30px; padding: 20px; border-radius: 10px; display: none; border-left: 5px solid; background: rgba(255,255,255,0.02); }
+.res-Safe { border-color: var(--safe); color: var(--safe); }
+.res-Suspicious { border-color: var(--warn); color: var(--warn); }
+.res-Phishing, .res-Malware { border-color: var(--danger); color: var(--danger); }
